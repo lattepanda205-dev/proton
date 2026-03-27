@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11151B"/>
+      <stop offset="0.45" stop-color="#8D949D"/>
+      <stop offset="1" stop-color="#1A1F28"/>
+    </linearGradient>
+    <radialGradient id="fogA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(420 210) rotate(20) scale(780 430)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fogB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1320 730) rotate(-16) scale(840 470)">
+      <stop stop-color="#DDE4EE" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#DDE4EE" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lineOrange" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF7A2F"/>
+      <stop offset="1" stop-color="#FFB46E"/>
+    </linearGradient>
+    <linearGradient id="lineSteel" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#CFD8E6"/>
+      <stop offset="1" stop-color="#F7FAFF"/>
+    </linearGradient>
+
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <radialGradient id="sphere" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(0.35 0.3) scale(0.78)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.52" stop-color="#C9D2DF" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#5E6878" stop-opacity="0.88"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#fogA)"/>
+  <rect width="1920" height="1080" fill="url(#fogB)"/>
+
+  <g opacity="0.88" filter="url(#soft)">
+    <path d="M-120 980C140 760 330 780 570 630C840 462 1080 470 1340 570C1590 670 1770 770 1980 730" stroke="url(#lineOrange)" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M-80 820C170 640 350 650 590 525C860 385 1120 405 1360 500C1600 595 1780 675 1980 640" stroke="url(#lineSteel)" stroke-opacity="0.84" stroke-width="4.2" stroke-linecap="round"/>
+    <path d="M-90 660C150 500 340 515 560 402C810 274 1030 286 1270 372C1520 462 1750 535 1980 492" stroke="url(#lineOrange)" stroke-opacity="0.86" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M-100 500C170 330 370 340 620 242C900 132 1170 162 1420 262C1650 354 1820 412 1980 372" stroke="url(#lineSteel)" stroke-opacity="0.7" stroke-width="3.4" stroke-linecap="round"/>
+  </g>
+
+  <g opacity="0.9" filter="url(#soft)">
+    <circle cx="1390" cy="92" r="66" fill="url(#sphere)"/>
+    <circle cx="730" cy="392" r="38" fill="url(#sphere)"/>
+    <circle cx="1730" cy="910" r="140" fill="url(#sphere)"/>
+    <circle cx="690" cy="874" r="84" fill="url(#sphere)"/>
+    <circle cx="168" cy="984" r="172" fill="url(#sphere)"/>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#040A14"/>
+      <stop offset="0.5" stop-color="#071327"/>
+      <stop offset="1" stop-color="#050B16"/>
+    </linearGradient>
+    <radialGradient id="mistA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(460 200) rotate(20) scale(860 440)">
+      <stop stop-color="#7FE1FF" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#7FE1FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mistB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1390 760) rotate(-16) scale(900 560)">
+      <stop stop-color="#DBF4FF" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#DBF4FF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lineBlue" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DE5FF"/>
+      <stop offset="1" stop-color="#52C8FF"/>
+    </linearGradient>
+    <linearGradient id="lineIce" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3FBFF"/>
+      <stop offset="1" stop-color="#D5E7FF"/>
+    </linearGradient>
+
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#mistA)"/>
+  <rect width="1920" height="1080" fill="url(#mistB)"/>
+
+  <g opacity="0.9" filter="url(#soft)">
+    <path d="M-120 930C140 770 370 780 620 676C890 566 1120 578 1370 676C1610 770 1780 872 1980 840" stroke="url(#lineBlue)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-90 790C170 638 360 648 600 548C850 446 1070 456 1310 548C1540 636 1730 724 1980 692" stroke="url(#lineIce)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-110 646C150 510 350 520 590 432C850 334 1060 348 1290 428C1520 508 1720 592 1980 562" stroke="url(#lineBlue)" stroke-opacity="0.86" stroke-width="4.8" stroke-linecap="round"/>
+    <path d="M-100 514C150 390 360 396 610 318C860 238 1060 250 1280 320C1510 394 1710 470 1980 440" stroke="url(#lineIce)" stroke-opacity="0.8" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M-120 380C130 274 340 270 560 204C790 136 1020 148 1250 214C1480 282 1690 332 1980 300" stroke="url(#lineBlue)" stroke-opacity="0.74" stroke-width="3.2" stroke-linecap="round"/>
+  </g>
+</svg>

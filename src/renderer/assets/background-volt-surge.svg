@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#050A10"/>
+      <stop offset="0.46" stop-color="#0C151D"/>
+      <stop offset="1" stop-color="#060B10"/>
+    </linearGradient>
+    <radialGradient id="mistA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(390 250) rotate(16) scale(780 430)">
+      <stop stop-color="#2EFF92" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#2EFF92" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mistB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1360 760) rotate(-18) scale(860 500)">
+      <stop stop-color="#FFD67A" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#FFD67A" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lineLime" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78FF84"/>
+      <stop offset="1" stop-color="#38D971"/>
+    </linearGradient>
+    <linearGradient id="lineGold" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE08C"/>
+      <stop offset="1" stop-color="#F9BA56"/>
+    </linearGradient>
+    <linearGradient id="lineSteel" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#BFD7E8"/>
+      <stop offset="1" stop-color="#EDF7FF"/>
+    </linearGradient>
+
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#mistA)"/>
+  <rect width="1920" height="1080" fill="url(#mistB)"/>
+
+  <g opacity="0.86" filter="url(#glow)">
+    <path d="M-120 980C120 760 350 780 590 646C870 490 1080 500 1330 602C1580 700 1760 810 1980 770" stroke="url(#lineLime)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-90 840C160 640 360 662 600 548C860 412 1090 420 1350 516C1600 612 1780 700 1980 664" stroke="url(#lineGold)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-110 680C140 520 330 534 570 426C820 308 1030 320 1270 400C1520 482 1730 570 1980 532" stroke="url(#lineSteel)" stroke-opacity="0.84" stroke-width="4.3" stroke-linecap="round"/>
+    <path d="M-100 530C140 382 340 388 590 286C850 176 1080 210 1330 304C1570 392 1760 452 1980 416" stroke="url(#lineGold)" stroke-opacity="0.8" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M-120 368C100 244 320 240 540 156C770 70 1020 96 1260 174C1500 252 1720 284 1980 238" stroke="url(#lineLime)" stroke-opacity="0.76" stroke-width="3.1" stroke-linecap="round"/>
+  </g>
+</svg>

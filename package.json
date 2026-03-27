@@ -1,0 +1,44 @@
+{
+  "name": "proton-mail-companion",
+  "productName": "Proton Mail Companion",
+  "version": "1.15.12",
+  "description": "Independent Windows desktop app for Proton Mail web sessions and a built-in Gmail workspace.",
+  "author": "Codex",
+  "license": "MIT",
+  "main": "out/main/index.js",
+  "packageManager": "pnpm@10.17.1",
+  "type": "module",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "typecheck": "tsc --noEmit",
+    "clean:release": "node scripts/clean-release.mjs",
+    "release:patch": "node scripts/bump-patch-version.mjs",
+    "check:portable-paths": "node scripts/check-portable-paths.mjs",
+    "generate:assets": "python scripts/generate_assets.py",
+    "prepare:google-oauth": "node scripts/prepare-google-oauth.mjs",
+    "verify:release": "node scripts/verify-release-freshness.mjs",
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "test:visual": "set PROTON_COMPANION_VISUAL_ONLY=1&& node scripts/test-e2e.mjs",
+    "test:packaged": "node scripts/test-packaged.mjs",
+    "test": "npm run check:portable-paths && npm run build && npm run test:e2e",
+    "dist:build": "npm run clean:release && npm run check:portable-paths && npm run generate:assets && npm run build && npm run prepare:google-oauth && node scripts/prepare-release.mjs && set PATH=%SystemRoot%\\System32;%PATH%&& set ComSpec=%SystemRoot%\\System32\\cmd.exe&& set NODE_NO_WARNINGS=1&& electron-builder --config builder.config.json --win nsis --x64 && npm run verify:release",
+    "dist": "npm run release:patch && npm run dist:build"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "electron": "^40.8.0",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "^5.0.0",
+    "playwright": "^1.55.0",
+    "pnpm": "^10.17.1",
+    "typescript": "^5.9.2",
+    "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "@postalsys/vmc": "^1.1.4"
+  }
+}

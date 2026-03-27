@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inbox - Proton Mail</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Segoe UI", sans-serif;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #eef6ff 0%, #dff4f2 100%);
+        color: #102033;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 240px minmax(0, 1fr);
+        min-height: 100vh;
+        gap: 24px;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+
+      aside {
+        padding: 24px 20px;
+        border-radius: 24px;
+        background: rgba(16, 32, 51, 0.9);
+        color: #f3f8ff;
+        box-shadow: 0 24px 64px rgba(16, 32, 51, 0.18);
+      }
+
+      aside h2 {
+        margin: 0 0 18px;
+        font-size: 18px;
+      }
+
+      aside nav {
+        display: grid;
+        gap: 10px;
+      }
+
+      aside nav a {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        justify-content: flex-start;
+        min-height: 42px;
+        border: 0;
+        background: rgba(255, 255, 255, 0.08);
+        color: inherit;
+      }
+
+      aside nav .folder-count {
+        color: rgba(243, 248, 255, 0.72);
+        font-size: 12px;
+      }
+
+      .sidebar-meta {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .sidebar-meta .folder-badge {
+        display: inline-flex;
+        margin-top: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 12px;
+      }
+
+      main {
+        max-width: 840px;
+        margin: 24px 0 24px auto;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(16, 32, 51, 0.08);
+        border-radius: 24px;
+        padding: 32px;
+        box-shadow: 0 24px 80px rgba(16, 32, 51, 0.12);
+      }
+
+      h1 {
+        margin-top: 0;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 24px 0;
+      }
+
+      button,
+      a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(16, 32, 51, 0.12);
+        background: #ffffff;
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .status {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        padding: 16px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(16, 32, 51, 0.08);
+      }
+
+      .mailbox {
+        display: grid;
+        gap: 14px;
+        margin: 24px 0;
+      }
+
+      .message-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 16px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        border: 1px solid rgba(16, 32, 51, 0.1);
+        background: rgba(255, 255, 255, 0.92);
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .message-row strong,
+      .message-row [data-proton-subject] {
+        font-weight: 700;
+      }
+
+      .message-meta {
+        grid-column: 1 / -1;
+        color: #4a5b70;
+      }
+
+      pre {
+        margin: 0;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside data-testid="sidebar">
+        <h2>Fixture Sidebar</h2>
+        <nav>
+          <a href="#inbox">Inbox</a>
+          <a href="#drafts">Drafts</a>
+          <a href="#sent">Sent</a>
+          <a href="#all-mail">
+            <span>All mail</span>
+            <span class="folder-count">1</span>
+          </a>
+        </nav>
+        <div class="sidebar-meta">
+          Build channel
+          <div class="folder-badge">v2 beta</div>
+        </div>
+      </aside>
+
+      <main>
+        <h1>Fixture Inbox</h1>
+        <p>This local page exercises tray, notifications, unread tracking, external links, and mailto forwarding.</p>
+
+        <div class="actions">
+          <button id="set-unread">Set 12 unread</button>
+          <button id="clear-unread">Clear unread</button>
+          <button
+            id="refresh-button"
+            class="navigationItem-btn-refresh"
+            data-testid="refresh-button"
+            aria-label="Refresh inbox"
+          >
+            Refresh inbox
+          </button>
+          <button id="request-notification">Request notification</button>
+          <a id="open-drive" href="/drive/index.html" target="_blank" rel="noreferrer">Open Drive</a>
+          <a id="external-link" href="https://example.com/">Open example.com</a>
+        </div>
+
+        <section class="mailbox" aria-label="Mailbox summaries">
+          <a
+            class="message-row"
+            data-testid="message-row"
+            data-proton-thread="fixture-proton-thread-1"
+            aria-label="Unread message"
+            href="/?message=fixture-proton-thread-1"
+          >
+            <strong data-proton-sender>Proton Fixture</strong>
+            <time data-proton-date datetime="2026-03-08T08:40:00.000Z">08 Mar</time>
+            <span data-proton-subject>Welcome from Proton fixture</span>
+            <span class="message-meta" data-proton-snippet>
+              Hidden Proton account windows feed this summary into the unified workspace.
+            </span>
+          </a>
+          <a
+            class="message-row"
+            data-testid="message-row"
+            data-proton-thread="fixture-proton-thread-2"
+            href="/?message=fixture-proton-thread-2"
+          >
+            <strong data-proton-sender>Calendar Updates</strong>
+            <time data-proton-date datetime="2026-03-07T06:15:00.000Z">07 Mar</time>
+            <span data-proton-subject>Blue workspace shortcut check</span>
+            <span class="message-meta" data-proton-snippet>
+              Use the workspace shortcuts to jump back to Proton Mail, Calendar, and Drive.
+            </span>
+          </a>
+        </section>
+
+        <div class="status">
+          <div class="card">
+            <strong>Badge</strong>
+            <div id="badge">0</div>
+          </div>
+          <div class="card">
+            <strong>Notification permission</strong>
+            <div id="permission">default</div>
+          </div>
+          <div class="card">
+            <strong>Refresh count</strong>
+            <div id="refresh-count">0</div>
+          </div>
+          <div class="card">
+            <strong>Mailto payload</strong>
+            <div id="mailto"></div>
+          </div>
+          <div class="card">
+            <strong>Log</strong>
+            <pre id="log"></pre>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script>
+      const badge = document.querySelector('#badge');
+      const permission = document.querySelector('#permission');
+      const refreshCount = document.querySelector('#refresh-count');
+      const mailto = document.querySelector('#mailto');
+      const log = document.querySelector('#log');
+      let refreshes = 0;
+
+      const appendLog = (message) => {
+        log.textContent = `${log.textContent}${message}\n`;
+      };
+
+      document.querySelector('#set-unread').addEventListener('click', () => {
+        document.title = '(12) Inbox - Proton Mail';
+        badge.textContent = '12';
+        appendLog('unread:set');
+      });
+
+      document.querySelector('#clear-unread').addEventListener('click', () => {
+        document.title = 'Inbox - Proton Mail';
+        badge.textContent = '0';
+        appendLog('unread:clear');
+      });
+
+      document.querySelector('#request-notification').addEventListener('click', async () => {
+        const result = await Notification.requestPermission();
+        permission.textContent = result;
+        appendLog(`notification:${result}`);
+        if (result === 'granted') {
+          new Notification('Fixture notification', { body: 'Testing Proton Mail Companion.' });
+        }
+      });
+
+      document.querySelector('#refresh-button').addEventListener('click', () => {
+        refreshes += 1;
+        refreshCount.textContent = String(refreshes);
+        appendLog(`refresh:${refreshes}`);
+      });
+
+      window.protonCompanion.onMailto((url) => {
+        mailto.textContent = url;
+        appendLog(`mailto:${url}`);
+      });
+
+      window.addEventListener('proton-companion:settings-changed', (event) => {
+        appendLog(`settings:${JSON.stringify(event.detail)}`);
+      });
+    </script>
+  </body>
+</html>

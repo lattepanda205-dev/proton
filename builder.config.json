@@ -1,0 +1,67 @@
+{
+  "appId": "com.protonmail.companion",
+  "productName": "Proton Mail Companion",
+  "directories": {
+    "app": ".packaged-app",
+    "output": "release",
+    "buildResources": "build"
+  },
+  "files": [
+    "out/**/*",
+    "README.md",
+    "LICENSE",
+    "package.json"
+  ],
+  "extraResources": [
+    {
+      "from": "build/icon.ico",
+      "to": "assets/icon.ico"
+    },
+    {
+      "from": "build/icon.png",
+      "to": "assets/icon.png"
+    },
+    {
+      "from": "build/gmail-notification.png",
+      "to": "assets/gmail-notification.png"
+    },
+    {
+      "from": "build/sound.mp3",
+      "to": "assets/sound.mp3"
+    },
+    {
+      "from": "build/google-oauth.local.json",
+      "to": "assets/google-oauth.json"
+    }
+  ],
+  "asar": true,
+  "protocols": [
+    {
+      "name": "Mailto link",
+      "schemes": [
+        "mailto"
+      ]
+    }
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ],
+    "icon": "build/icon.ico",
+    "artifactName": "${productName} Setup ${version}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "shortcutName": "Proton Mail Companion",
+    "uninstallDisplayName": "Proton Mail Companion",
+    "artifactName": "${productName} Setup ${version}.${ext}"
+  }
+}

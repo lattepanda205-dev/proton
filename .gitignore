@@ -1,0 +1,10 @@
+node_modules/
+out/
+release/
+artifacts/
+.tmp/
+.packaged-app/
+output/
+npm-debug.log*
+build/google-oauth.local.json
+Proton Mail Companion Setup *.exe

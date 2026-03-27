@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10030A"/>
+      <stop offset="0.45" stop-color="#1A0712"/>
+      <stop offset="1" stop-color="#0D040A"/>
+    </linearGradient>
+    <radialGradient id="glowA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 540) rotate(0) scale(860 640)">
+      <stop stop-color="#FF3B5A" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#FF3B5A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1180 420) rotate(-10) scale(720 500)">
+      <stop stop-color="#FF8A55" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#FF8A55" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="lava" x1="240" y1="120" x2="1680" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8C5C"/>
+      <stop offset="0.46" stop-color="#FF525E"/>
+      <stop offset="1" stop-color="#FFB272"/>
+    </linearGradient>
+
+    <filter id="glow" x="-35%" y="-35%" width="170%" height="170%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#glowA)"/>
+  <rect width="1920" height="1080" fill="url(#glowB)"/>
+
+  <g filter="url(#glow)" fill="none" stroke-linecap="round">
+    <path d="M1740 588C1740 781 1578 941 1385 941C1192 941 1031 781 1031 588C1031 395 1192 234 1385 234C1578 234 1740 395 1740 588Z" stroke="url(#lava)" stroke-width="20" stroke-opacity="0.9"/>
+    <path d="M1600 588C1600 703 1504 799 1385 799C1267 799 1171 703 1171 588C1171 469 1267 373 1385 373C1504 373 1600 469 1600 588Z" stroke="url(#lava)" stroke-width="14" stroke-opacity="0.88"/>
+    <path d="M1496 588C1496 646 1448 694 1389 694C1330 694 1282 646 1282 588C1282 529 1330 481 1389 481C1448 481 1496 529 1496 588Z" stroke="url(#lava)" stroke-width="10" stroke-opacity="0.86"/>
+    <path d="M840 220C1120 280 1380 420 1570 620C1730 788 1820 922 1980 990" stroke="url(#lava)" stroke-width="8" stroke-opacity="0.82"/>
+    <path d="M620 900C820 760 1000 702 1180 688C1410 670 1630 730 1980 886" stroke="url(#lava)" stroke-width="7" stroke-opacity="0.78"/>
+    <path d="M420 520C720 440 900 438 1100 494C1320 554 1530 660 1980 714" stroke="url(#lava)" stroke-width="5.6" stroke-opacity="0.72"/>
+  </g>
+</svg>

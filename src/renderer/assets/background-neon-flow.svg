@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#060614"/>
+      <stop offset="0.48" stop-color="#14153A"/>
+      <stop offset="1" stop-color="#090A1B"/>
+    </linearGradient>
+    <radialGradient id="nebulaA" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(520 320) rotate(24) scale(620 420)">
+      <stop stop-color="#8B45FF" stop-opacity="0.52"/>
+      <stop offset="1" stop-color="#8B45FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaB" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1310 610) rotate(-18) scale(780 490)">
+      <stop stop-color="#2EE9FF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#2EE9FF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaC" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 860) rotate(8) scale(760 300)">
+      <stop stop-color="#FFBE56" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FFBE56" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="glowStrong" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="lineCyan" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5AF0FF"/>
+      <stop offset="1" stop-color="#2BD0E2"/>
+    </linearGradient>
+    <linearGradient id="linePurple" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F078FF"/>
+      <stop offset="1" stop-color="#7D4BFF"/>
+    </linearGradient>
+    <linearGradient id="lineGold" x1="0" y1="0" x2="1920" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD98C"/>
+      <stop offset="1" stop-color="#FFB14A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#nebulaA)"/>
+  <rect width="1920" height="1080" fill="url(#nebulaB)"/>
+  <rect width="1920" height="1080" fill="url(#nebulaC)"/>
+
+  <g opacity="0.78" filter="url(#glowStrong)">
+    <path d="M-40 1030C230 860 430 910 660 780C890 650 980 640 1190 720C1380 792 1540 920 1960 840" stroke="url(#lineCyan)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M-70 820C210 650 410 700 650 570C930 420 1180 480 1470 610C1670 700 1810 705 1980 640" stroke="url(#linePurple)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-90 660C180 500 350 540 610 430C820 340 980 350 1170 430C1380 520 1660 600 1990 520" stroke="url(#lineCyan)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-40 520C280 340 540 360 790 260C1010 172 1270 196 1460 290C1650 380 1770 420 1980 370" stroke="url(#lineGold)" stroke-width="3.7" stroke-linecap="round"/>
+    <path d="M-10 380C220 220 390 230 570 145C770 55 970 90 1160 160C1360 235 1600 325 1950 250" stroke="url(#linePurple)" stroke-width="4.8" stroke-linecap="round"/>
+
+    <path d="M-120 930C110 780 330 760 560 640C780 522 980 500 1170 555C1390 620 1590 760 1970 700" stroke="url(#lineCyan)" stroke-opacity="0.82" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M-100 735C130 580 300 595 530 490C780 375 990 362 1200 438C1450 522 1650 615 1960 560" stroke="url(#linePurple)" stroke-opacity="0.78" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M-95 570C120 445 320 430 540 344C730 270 860 255 1040 305C1280 370 1510 430 1970 360" stroke="url(#lineGold)" stroke-opacity="0.75" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M-60 285C170 150 370 156 560 90C760 22 980 58 1210 142C1430 220 1620 242 1970 195" stroke="url(#lineCyan)" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+
+  <g opacity="0.72">
+    <circle cx="245" cy="190" r="1.8" fill="#D7F4FF"/>
+    <circle cx="332" cy="226" r="1.3" fill="#E5D5FF"/>
+    <circle cx="610" cy="154" r="1.7" fill="#B8F9FF"/>
+    <circle cx="880" cy="270" r="1.2" fill="#FFD8A8"/>
+    <circle cx="1110" cy="206" r="1.6" fill="#D8E8FF"/>
+    <circle cx="1372" cy="326" r="1.4" fill="#CAFFFF"/>
+    <circle cx="1592" cy="248" r="1.9" fill="#F2CBFF"/>
+    <circle cx="1730" cy="404" r="1.4" fill="#E8F4FF"/>
+    <circle cx="1460" cy="522" r="1.2" fill="#FFF1D9"/>
+    <circle cx="1212" cy="632" r="1.6" fill="#D2FCFF"/>
+    <circle cx="974" cy="588" r="1.5" fill="#E8D8FF"/>
+    <circle cx="748" cy="706" r="1.3" fill="#D3F0FF"/>
+    <circle cx="540" cy="842" r="1.8" fill="#FFF0D8"/>
+    <circle cx="312" cy="768" r="1.5" fill="#DEF8FF"/>
+    <circle cx="1812" cy="698" r="1.7" fill="#D2F7FF"/>
+  </g>
+</svg>
