@@ -7676,6 +7676,11 @@ body,
   animation: none !important;
 }
 
+:root[data-theme] .ws-thread-item,
+.ws-thread-item {
+  animation: none !important;
+}
+
 .ws-message-frame[data-frame-loading="true"]::before {
   opacity: 0.42;
   background-size: 100% 100%;

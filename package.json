@@ -1,7 +1,7 @@
 {
   "name": "proton-mail-companion",
   "productName": "Proton Mail Companion",
-  "version": "1.15.12",
+  "version": "1.15.13",
   "description": "Independent Windows desktop app for Proton Mail web sessions and a built-in Gmail workspace.",
   "author": "Codex",
   "license": "MIT",

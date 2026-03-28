@@ -211,6 +211,11 @@ type UnifiedAutoRefreshDebugEntry = {
   folderId: WorkspaceFolderId;
 };
 
+type LoadedThreadCacheEntry = {
+  thread: GmailThread;
+  cachedAt: number;
+};
+
 const expandedMessageIds = new Set<string>();
 const expandedBodyMessageIds = new Set<string>();
 const LONG_PRESS_MS = 2000;
@@ -261,6 +266,8 @@ const DARK_WORKSPACE_THEMES = new Set<WorkspaceTheme>(['aurora', 'volt', 'crimso
 const CUSTOM_DOMAIN_ICON_MAX_BYTES = 2 * 1024 * 1024;
 const CUSTOM_DOMAIN_ICON_PREVIEW_SIZE = 220;
 const CUSTOM_DOMAIN_ICON_OUTPUT_SIZE = 96;
+const THREAD_CACHE_TTL_MS = 45_000;
+const THREAD_CACHE_MAX_ITEMS = 120;
 
 type RenderContext = {
   currentAccount: AccountSummary | null;
@@ -595,6 +602,8 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
   const messageFrameLoadHandlers = new WeakSet<HTMLIFrameElement>();
   const messageFrameResizePrimed = new WeakSet<HTMLIFrameElement>();
   const autoReadInFlight = new Set<string>();
+  const loadedThreadCache = new Map<string, LoadedThreadCacheEntry>();
+  const inFlightThreadLoads = new Map<string, Promise<GmailThread>>();
   const regionCache = new Map<string, string>();
   let lastKnownProtonAccountId: string | null = null;
   let explicitGmailSelection: ExplicitGmailSelection | null = null;
@@ -3475,6 +3484,78 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
     return state.gmailThreads.length === 0;
   };
 
+  const toThreadCacheKey = (accountId: string, threadId: string) => `${accountId}:${threadId}`;
+
+  const pruneThreadCache = () => {
+    if (loadedThreadCache.size <= THREAD_CACHE_MAX_ITEMS) {
+      return;
+    }
+    const overflowCount = loadedThreadCache.size - THREAD_CACHE_MAX_ITEMS;
+    const staleKeys = [...loadedThreadCache.entries()]
+      .sort((left, right) => left[1].cachedAt - right[1].cachedAt)
+      .slice(0, overflowCount)
+      .map(([key]) => key);
+    staleKeys.forEach((key) => {
+      loadedThreadCache.delete(key);
+    });
+  };
+
+  const cacheLoadedThread = (accountId: string, thread: GmailThread) => {
+    if (!thread.id) {
+      return;
+    }
+    loadedThreadCache.set(toThreadCacheKey(accountId, thread.id), {
+      thread,
+      cachedAt: Date.now(),
+    });
+    pruneThreadCache();
+  };
+
+  const getCachedLoadedThread = (accountId: string, threadId: string) => {
+    const key = toThreadCacheKey(accountId, threadId);
+    const cached = loadedThreadCache.get(key);
+    if (!cached) {
+      return null;
+    }
+    if (Date.now() - cached.cachedAt > THREAD_CACHE_TTL_MS) {
+      loadedThreadCache.delete(key);
+      return null;
+    }
+    return cached.thread;
+  };
+
+  const fetchThreadDetail = async (
+    accountId: string,
+    threadId: string,
+    options: {
+      preferCache?: boolean;
+    } = {},
+  ) => {
+    const preferCache = options.preferCache ?? true;
+    if (preferCache) {
+      const cached = getCachedLoadedThread(accountId, threadId);
+      if (cached) {
+        return cached;
+      }
+    }
+    const key = toThreadCacheKey(accountId, threadId);
+    const pending = inFlightThreadLoads.get(key);
+    if (pending) {
+      return pending;
+    }
+    const request = window.protonCompanion.gmail
+      .getThread(accountId, threadId)
+      .then((thread) => {
+        cacheLoadedThread(accountId, thread);
+        return thread;
+      })
+      .finally(() => {
+        inFlightThreadLoads.delete(key);
+      });
+    inFlightThreadLoads.set(key, request);
+    return request;
+  };
+
   const loadSelectedGmailThread = async (
     accountId: string,
     threadId: string,
@@ -3487,7 +3568,8 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
     const requestToken = ++threadRequestToken;
     const reuseLoadedThread =
       state.selectedThread?.id === threadId && state.selectedThreadAccountId === accountId;
-    const shouldShowLoader = options.showLoader ?? !reuseLoadedThread;
+    const cachedThread = getCachedLoadedThread(accountId, threadId);
+    const shouldShowLoader = options.showLoader ?? (!reuseLoadedThread && !cachedThread);
     if (!reuseLoadedThread) {
       state.selectedThread = null;
       state.selectedThreadAccountId = null;
@@ -3497,7 +3579,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
       renderNow();
     }
     try {
-      const thread = await window.protonCompanion.gmail.getThread(accountId, threadId);
+      const thread = cachedThread ?? (await fetchThreadDetail(accountId, threadId));
       if (requestToken !== threadRequestToken) {
         return;
       }
@@ -3509,6 +3591,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
       expandedMessageIds.clear();
       expandedBodyMessageIds.clear();
       state.selectedThreadAccountId = accountId;
+      cacheLoadedThread(accountId, thread);
       const selectedThreadSenderLogoUrl =
         thread.messages.find((message) => typeof message.senderLogoUrl === 'string' && message.senderLogoUrl.trim())
           ?.senderLogoUrl ?? null;
@@ -3852,7 +3935,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
           createReaderSelectionFromGmailThread(account.id, account.label, selectedSummary),
           selectedSummary.id !== previousSelectedThreadId || !state.selectedReader,
         );
-      } else if (!canPreserveSelectionOutsideList || !state.selectedThread || state.selectedThreadAccountId !== accountId) {
+      } else if (!canPreserveSelectionOutsideList || state.selectedThreadAccountId !== accountId) {
         syncSelectedReader(null, true);
       }
       snapshotMailboxCache();
@@ -4602,6 +4685,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
     }
     try {
       const nextThread = await window.protonCompanion.gmail.modifyThread(accountId, threadId, action);
+      cacheLoadedThread(accountId, nextThread);
       const isGmailWorkspace = state.workspace?.scope === 'gmail' && state.workspace.accountId === accountId;
       const isUnifiedWorkspace = state.workspace?.scope === 'unified';
       if (isGmailWorkspace) {
@@ -4665,6 +4749,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
         updatedThread = await window.protonCompanion.gmail.modifyThread(accountId, threadId, action);
       }
       if (updatedThread) {
+        cacheLoadedThread(accountId, updatedThread);
         const effectiveAction = actions[actions.length - 1];
         const isGmailWorkspace = state.workspace?.scope === 'gmail' && state.workspace.accountId === accountId;
         const isUnifiedWorkspace = state.workspace?.scope === 'unified';
@@ -4708,7 +4793,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
 
   const openReplyForThread = async (accountId: string, threadId: string, replyAll: boolean) => {
     try {
-      const thread = await window.protonCompanion.gmail.getThread(accountId, threadId);
+      const thread = await fetchThreadDetail(accountId, threadId);
       const currentAccount = getAccountById(accountId);
       const lastMessage = thread.messages[thread.messages.length - 1];
       if (!lastMessage) {
@@ -4758,6 +4843,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
     try {
       for (const threadId of threadIds) {
         const nextThread = await window.protonCompanion.gmail.modifyThread(currentAccount.id, threadId, action);
+        cacheLoadedThread(currentAccount.id, nextThread);
         applyGmailThreadUpdate(threadId, action, nextThread);
         if (state.selectedThreadId === threadId) {
           if (!removesThreadFromMailbox(action)) {
@@ -4806,6 +4892,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
           continue;
         }
         const nextThread = await window.protonCompanion.gmail.modifyThread(item.accountId, threadId, action);
+        cacheLoadedThread(item.accountId, nextThread);
         applyUnifiedThreadUpdate(item.accountId, threadId, action, nextThread);
         if (state.selectedUnifiedMessageId === item.id) {
           if (!removesThreadFromMailbox(action)) {
@@ -4855,6 +4942,7 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
       for (const threadId of threadIds) {
         await window.protonCompanion.gmail.modifyThread(currentAccount.id, threadId, 'read');
         const nextThread = await window.protonCompanion.gmail.modifyThread(currentAccount.id, threadId, 'archive');
+        cacheLoadedThread(currentAccount.id, nextThread);
         applyGmailThreadUpdate(threadId, 'archive', nextThread);
         if (state.selectedThreadId === threadId) {
           state.selectedThread = null;
@@ -5836,6 +5924,9 @@ async function mountWorkspace(container: HTMLDivElement, preferredAccountId: str
     const selectedReader = state.selectedReader;
     if (selectedReader?.provider === 'gmail' && state.selectedThread && getLockedReaderThreadContext()) {
       return `<div class="ws-message-list">${renderGmailMessages(state.selectedThread)}</div>`;
+    }
+    if (selectedReader?.provider === 'gmail' && state.loadingThread) {
+      return '<div class="ws-reader-empty ws-reader-empty-loading"><div><h2>Opening conversation...</h2><p>Loading message content.</p></div></div>';
     }
     if (!state.workspace || state.workspace.scope === 'unified' || !currentAccount) {
       return '<div class="ws-reader-empty"><div><h2>Select a conversation</h2><p>Unified Gmail conversations will appear here.</p></div></div>';
